@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:">
+<title>Tempo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="lights"></div>
+  <button id="new" class="primary"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+  <div id="mini"></div>
+  <div id="cals"></div>
+  <button id="sync" title="Refresh"><i></i><span></span></button>
+</aside>
+<main>
+  <header>
+    <button id="today">Today</button>
+    <div class="arrows"><button id="prev" aria-label="Earlier"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Later"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+    <h1 id="title"></h1>
+    <label id="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg><input type="search" placeholder="Search" spellcheck="false" autocomplete="off"></label>
+    <nav id="views"><button data-view="day">Day</button><button data-view="week">Week</button><button data-view="month">Month</button><button data-view="schedule">Schedule</button><button data-view="reminders">Reminders</button></nav>
+  </header>
+  <section id="view"></section>
+</main>
+<div id="layer"></div>
+<div id="toast" role="status"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

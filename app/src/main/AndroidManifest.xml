@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Reminders that wait for a place or the car (Triggers.kt). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+
+    <!-- The ring before meeting someone comes on time (a calendar app gets this at install). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <!-- A to-do opens Thoughts; an event can open in Google Calendar. -->
+    <queries>
+        <package android:name="org.tbend.thoughts" />
+        <package android:name="org.tbend.loci" />
+        <package android:name="org.tbend.wagate" />
+        <package android:name="com.google.android.calendar" />
+    </queries>
+
+    <application
+        android:name=".TempoApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Tempo">
+        <receiver android:name=".ReminderRollover" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".TriggerReceiver" android:exported="false" />
+        <!-- Exported, because the Bluetooth stack sends it under its own user; only the system can send it. -->
+        <receiver android:name=".ConnectReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".CalendarJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- The calendar for the Tempo chat in Tide (AgentCommands.kt); AgentProvider checks who calls. -->
+        <provider
+            android:name="org.tbend.agent.AgentProvider"
+            android:authorities="${applicationId}.agent"
+            android:exported="true" />
+
+        <!-- Thoughts' Today card shows what Tempo shows (DayProvider). -->
+        <provider
+            android:name=".DayProvider"
+            android:authorities="org.tbend.tempo.day"
+            android:exported="true"
+            android:readPermission="android.permission.READ_CALENDAR" />
+
+        <activity
+            android:name=".MainActivity"
+            android:launchMode="singleTop"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
